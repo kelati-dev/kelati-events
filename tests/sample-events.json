@@ -1,0 +1,92 @@
+[
+  {
+    "sample": true,
+    "name": "Gallery Hop",
+    "startDate": "2026-12-24",
+    "startTime": "18:00",
+    "endTime": "21:00",
+    "venue": "Sample Studios, Pioneer Square",
+    "highlight": "Follow a self-guided route through six artist studios.",
+    "free": true,
+    "link": "https://example.com/"
+  },
+  {
+    "sample": true,
+    "name": "Under the Bridge Market",
+    "startDate": "2026-12-25",
+    "endDate": "2026-12-27",
+    "startTime": "10:00",
+    "endTime": "16:00",
+    "venue": "Sample Market Hall, Fremont",
+    "highlight": "Browse local prints and vintage denim from 40 small vendors.",
+    "free": true,
+    "link": "https://example.com/"
+  },
+  {
+    "sample": true,
+    "name": "Vinyl After Dark",
+    "startDate": "2026-12-25",
+    "startTime": "21:00",
+    "endTime": "01:00",
+    "venue": "The Sample Room, Capitol Hill",
+    "highlight": "Two DJs trade soul and R&B records on a tiny dance floor.",
+    "free": false,
+    "price": "$18",
+    "link": "https://example.com/"
+  },
+  {
+    "sample": true,
+    "name": "Neighborhood Photo Walk",
+    "startDate": "2026-12-26",
+    "startTime": "11:00",
+    "endTime": "13:00",
+    "venue": "Sample Plaza, Beacon Hill",
+    "highlight": "Bring a phone or film camera for a guided mural walk.",
+    "free": true
+  },
+  {
+    "sample": true,
+    "name": "Dumplings on the Dock",
+    "startDate": "2026-12-27",
+    "startTime": "17:00",
+    "endTime": "20:00",
+    "venue": "Sample Pier, Ballard",
+    "highlight": "Taste three styles of handmade dumplings by the water.",
+    "free": false,
+    "price": "$12",
+    "link": "https://example.com/"
+  },
+  {
+    "sample": true,
+    "name": "Open Studio Night",
+    "startDate": "2027-01-01",
+    "startTime": "18:00",
+    "endTime": "21:00",
+    "venue": "Sample Clay Works, Georgetown",
+    "highlight": "Meet the ceramicists and try the pottery wheel yourself.",
+    "free": true,
+    "link": "https://example.com/"
+  },
+  {
+    "sample": true,
+    "name": "Winter Lantern Festival",
+    "startDate": "2027-01-01",
+    "endDate": "2027-01-03",
+    "startTime": "16:30",
+    "endTime": "21:00",
+    "venue": "Sample Park, Queen Anne",
+    "highlight": "Walk a glowing lantern trail with live drumming each hour.",
+    "free": false,
+    "price": "$10",
+    "link": "https://example.com/"
+  },
+  {
+    "sample": true,
+    "name": "Lakeside Sketch Club",
+    "startDate": "2027-01-02",
+    "startTime": "14:00",
+    "venue": "Sample Boathouse, Seward Park",
+    "highlight": "Grab a pencil and join a casual hour of drawing by the lake.",
+    "free": true
+  }
+]

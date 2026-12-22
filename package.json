@@ -1,0 +1,35 @@
+{
+  "name": "kelati-events",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "prebuild": "node scripts/check-events.mjs",
+    "build": "next build",
+    "preview": "node scripts/preview.mjs",
+    "check": "node scripts/check-events.mjs",
+    "test": "node --test tests/agenda.test.mjs",
+    "test:browser": "node tests/browser.mjs",
+    "claude-preview": "node scripts/claude-preview.mjs"
+  },
+  "dependencies": {
+    "@fontsource/bebas-neue": "^5.3.1",
+    "@fontsource/dm-sans": "^5.3.1",
+    "@fontsource/space-mono": "^5.3.1",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "serve-handler": "^6.1.8",
+    "typescript": "5.9"
+  }
+}
