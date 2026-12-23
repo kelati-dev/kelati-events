@@ -1,0 +1,95 @@
+/*
+ * Copied from the header in kelati-dev/media-kit (public/index.html), so /events
+ * looks the same as Media and Eats. Only the ".events .site" scope is added.
+ * If the header there changes, change it here too.
+ */
+.events .site {
+  --accent: #de5454; --surface: #111111; --surface-hover: #222222; --muted: #9c9a95; --rule: #2a2a2a; --pill: #1c1c1b; --mustard: #e8a020;
+  --display: 'Bebas Neue', 'Oswald', 'Arial Narrow', Impact, sans-serif;
+  --mono: 'Space Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  position: sticky; top: 0; z-index: 30; background: var(--bg); box-shadow: 0 1px 0 var(--rule);
+  font: 13.5px/1.6 var(--mono); -webkit-font-smoothing: antialiased;
+}
+:root[data-theme='light'] .events .site {
+  --accent: #b22222; --surface: #fbf9f4; --surface-hover: #ebe6dc; --muted: #65635f; --rule: #cfc7b8; --pill: #ebe6dc; --mustard: #8a5a00;
+}
+.events .site button { min-height: 0; }
+.events .site svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+.events .site .brand { padding: calc(20px + env(safe-area-inset-top, 0px)) 20px 0; }
+.events .site .brand-sub { padding: 0 20px 12px; }
+.events .site .brand-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.events .site h1 { margin: 0; font: 400 44px/.9 var(--display); letter-spacing: .01em; }
+.events .site h1 span { color: var(--accent); }
+.events .site .brand-actions { display: flex; gap: 8px; }
+.events .site .icon-btn {
+  display: grid; place-items: center; width: 38px; height: 38px; padding: 0;
+  border-radius: 50%; border: 1px solid var(--rule); background: var(--surface); color: var(--ink); text-decoration: none;
+}
+.events .site .icon-btn:hover { border-color: var(--muted); }
+
+.events .site .modes { display: flex; align-items: center; gap: 6px; padding: 12px 20px 0; background: var(--bg); }
+.events .site .mode {
+  padding: 6px 14px; border-radius: 999px; background: var(--pill); color: var(--ink); text-decoration: none;
+  text-transform: uppercase; letter-spacing: .06em; font-size: 12px; font-weight: 700;
+}
+.events .site .mode:hover { background: var(--surface-hover); }
+.events .site .mode[aria-current='page'] { background: var(--red); color: var(--on-red); }
+.events .site .view-switch { display: none; margin-left: auto; padding: 2px; gap: 2px; border-radius: 999px; background: var(--pill); }
+.events .site .view-switch button {
+  border: 0; background: none; color: var(--ink); padding: 4px 12px; border-radius: 999px; line-height: inherit;
+  text-transform: uppercase; letter-spacing: .06em; font-size: 12px; font-weight: 700;
+}
+.events .site .view-switch button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+
+.events .site .reach-wrap { container-type: inline-size; }
+.events .site .reach { --box: 88px; display: grid; grid-template-columns: var(--box) 1fr; gap: 8px; margin-top: 14px; }
+.events .site .reach > div { border-radius: 12px; background: var(--pill); min-width: 0; }
+.events .site .logo { display: grid; place-items: center; width: var(--box); aspect-ratio: 1 / 1; padding: 8px; }
+.events .site .logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.events .site .total { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 12px 0 14px; }
+.events .site strong { display: block; font: 400 min(calc(var(--box) * .9), calc((100cqw - var(--box) - 140px) * .6))/.8 var(--display); letter-spacing: .01em; color: var(--mustard); font-variant-numeric: tabular-nums; white-space: nowrap; padding-top: .08em; }
+.events .site .total-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; text-align: right; min-width: 0; }
+.events .site .reach-label { display: block; font: 500 10px/1.25 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.events .site .reach-label .dot { font-weight: inherit; display: none; }
+.events .site .head-socials { display: flex; gap: 4px; flex: none; }
+.events .site .head-socials .icon-btn { width: 28px; height: 28px; }
+.events .site .head-socials .icon-btn:hover { color: var(--accent); border-color: var(--accent); }
+.events .site .head-socials svg { width: 14px; height: 14px; }
+
+@container (min-width: 440px) {
+  .events .site .reach-label .lb { display: none; }
+  .events .site .reach-label .dot { display: inline; }
+  .events .site .total { gap: 18px; }
+  .events .site strong { font-size: min(calc(var(--box) * .9), calc((100cqw - var(--box) - 240px) * .6)); }
+  .events .site .total-side { align-self: stretch; justify-content: space-between; padding-block: 14px 12px; }
+  .events .site .head-socials { gap: 8px; }
+  .events .site .head-socials .icon-btn { width: 56px; height: 56px; }
+  .events .site .head-socials svg { width: 26px; height: 26px; }
+}
+@media (max-width: 760px) {
+  .events .site :is(.brand, .brand-sub, .modes) {
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .events .site .modes { padding-top: 10px; padding-bottom: 10px; }
+  .events .site .view-switch { display: flex; }
+}
+@media (max-width: 760px) {
+  .events .site .reach { --box: 60px; margin-top: 10px; }
+  .events .site .logo { padding: 6px; }
+  .events .site .total { padding: 0 10px 0 12px; }
+  .events .site strong { font-size: min(calc(var(--box) * .88), calc((100cqw - var(--box) - 154px) / 1.9)); }
+  .events .site .reach-label { display: none; }
+  .events .site .total-side { align-self: center; padding-block: 0; justify-content: center; flex-shrink: 0; }
+  .events .site .head-socials { gap: 6px; }
+  .events .site .head-socials .icon-btn { width: 34px; height: 34px; }
+  .events .site .head-socials svg { width: 17px; height: 17px; }
+}
+/* Not in the original: keeps the row on one line on very small phones. */
+@media (max-width: 380px) {
+  .events .site .mode { padding: 6px 9px; }
+  .events .site .view-switch button { padding: 4px 8px; }
+  .events .site :is(.mode, .view-switch button) { font-size: 11px; letter-spacing: 0; }
+}
+@media (max-width: 340px) {
+  .events .site h1 { font-size: 40px; }
+}

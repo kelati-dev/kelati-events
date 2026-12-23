@@ -37,7 +37,7 @@ function useTheme() {
   }
 }
 
-/** Matches the header in kelati-dev/media-kit. If that one changes, change this too. */
+/** Same markup and class names as the header in kelati-dev/media-kit. If that one changes, change this and site-header.css. */
 export default function SiteHeader({ view, setView, logo = LOGO }: {
   view: string; setView: (v: 'list' | 'calendar') => void; logo?: string
 }) {
@@ -45,32 +45,37 @@ export default function SiteHeader({ view, setView, logo = LOGO }: {
   return (
     <header className="site">
       <div className="brand">
-        <h1>Kelati <span>Events</span></h1>
-        <button type="button" className="icon" aria-label={`Switch to ${light ? 'dark' : 'light'} mode`} title="Switch theme" onClick={toggle}>
-          <Icon d={light ? MOON : SUN} />
-        </button>
-        <a className="icon" href={`mailto:${EMAIL}`} aria-label={`Email ${EMAIL}`} title={EMAIL}><Icon d={MAIL} /></a>
-      </div>
-      <div className="modes">
-        <a href="https://www.kelati.media/">Media</a>
-        <a href="https://www.kelati.media/eats/">Eats</a>
-        <a href="https://www.kelati.media/events/" aria-current="page">Events</a>
-        <div className="switch" role="group" aria-label="View">
-          {(['list', 'calendar'] as const).map((v) =>
-            <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>{v}</button>)}
-        </div>
-      </div>
-      <div className="reach">
-        <div className="logo"><img src={logo} alt="Kelati logo: a shrugging figure in a red sweater and sunglasses" /></div>
-        <div className="total">
-          <b>13K+</b>
-          <div>
-            <small>Total reach<br />all platforms</small>
-            <p>{SOCIALS.map((s) => (
-              <a key={s.name} className="icon" href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name} title={s.name}><Icon d={s.d} /></a>
-            ))}</p>
+        <div className="brand-row">
+          <h1>Kelati <span>Events</span></h1>
+          <div className="brand-actions">
+            <button type="button" className="icon-btn" aria-label={`Switch to ${light ? 'dark' : 'light'} mode`} title="Switch theme" onClick={toggle}>
+              <Icon d={light ? MOON : SUN} />
+            </button>
+            <a className="icon-btn" href={`mailto:${EMAIL}`} aria-label={`Email ${EMAIL}`} title={EMAIL}><Icon d={MAIL} /></a>
           </div>
         </div>
+      </div>
+      <div className="modes">
+        <a className="mode" href="https://www.kelati.media/">Media</a>
+        <a className="mode" href="https://www.kelati.media/eats/">Eats</a>
+        <a className="mode" href="https://www.kelati.media/events/" aria-current="page">Events</a>
+        <div className="view-switch" role="group" aria-label="View">
+          <button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')}>List</button>
+          <button type="button" aria-pressed={view === 'calendar'} onClick={() => setView('calendar')}>Month</button>
+        </div>
+      </div>
+      <div className="brand-sub">
+        <div className="reach-wrap"><div className="reach">
+          <div className="logo"><img src={logo} alt="Kelati logo: a shrugging figure in a red sweater and sunglasses" /></div>
+          <div className="total"><strong>13K+</strong>
+            <div className="total-side">
+              <span className="reach-label">Total reach<br className="lb" /><b className="dot"> · </b>all platforms</span>
+              <div className="head-socials">{SOCIALS.map((s) => (
+                <a key={s.name} className="icon-btn" href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.name} title={s.name}><Icon d={s.d} /></a>
+              ))}</div>
+            </div>
+          </div>
+        </div></div>
       </div>
     </header>
   )

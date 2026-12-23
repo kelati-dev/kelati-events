@@ -28,7 +28,7 @@ Open http://localhost:4173. The preview reads `public/events.json` directly, so 
 - `?free=1` always opens to this weekend's free events, so it works well as a video link.
 - `?weekend=2026-12-31` pins one weekend. Any date in that week works.
 - Finished events move under "Already ended". Past weekends turn gray and are labeled.
-- The calendar shows Thursday to Sunday, up to 3 events a day. Clicking one jumps to its card. On phones, a List / Calendar switch shows one side at a time, like Kelati Eats.
+- The calendar shows Thursday to Sunday, up to 3 events a day. Clicking one jumps to its card. On phones, a List / Month switch shows one side at a time, like Kelati Eats.
 - Events longer than 4 days sit in the calendar's "All season" row.
 - An event with an `endDate` appears once per weekend, under All Weekend.
 
@@ -127,3 +127,4 @@ node tests/browser.mjs live                     # as kelati.media serves it
 | `lib/useEvents.ts` | Loads the events file |
 | `lib/agenda.ts` | Weekend, filter and checking rules |
 | `app/events.css` | Styling |
+| `app/site-header.css` | Header styling, copied from the media-kit repo |

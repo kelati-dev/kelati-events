@@ -160,10 +160,10 @@ try {
     await click(p, 'Try again')
     await p.locator('article').getByText('First').waitFor()
   })
-  await check('phone: Calendar switch, then an event jumps to its card', async () => {
+  await check('phone: Month switch, then an event jumps to its card', async () => {
     const p = await open(TUE)
     assert.equal(await p.locator('.month').isVisible(), false)
-    await click(p, 'calendar')
+    await click(p, 'Month')
     assert.equal(await p.locator('.list').isVisible(), false)
     assert.equal(await p.locator('.cell').count(), 20)
     await p.getByRole('button', { name: /^Dumplings on the Dock, Sunday/ }).click()

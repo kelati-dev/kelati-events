@@ -2,6 +2,8 @@
 @import '@fontsource/dm-sans/latin-400.css';
 @import '@fontsource/dm-sans/latin-700.css';
 @import '@fontsource/space-mono/latin-400.css';
+@import '@fontsource/space-mono/latin-700.css';
+@import './site-header.css';
 
 /* Everything is scoped under .events so it can't restyle another page. */
 body:has(.events) { margin: 0; background: var(--bg); }
@@ -9,14 +11,14 @@ body:has(.events) { margin: 0; background: var(--bg); }
 :root {
   color-scheme: dark;
   --bg: #0d0d0d; --ink: #f4f0e8; --soft: #cbc6bd; --card: #1c1c1b; --surface: #111111; --line: #494949; --hair: #2c2c2a; --edge: #8b8b86;
-  --red-text: #ff7f78; --title: #dc4a55; --number: #f09a37; --ring: #ffca6f;
+  --red-text: #ff7f78; --title: #de5454; --ring: #ffca6f;
   --chip: #333331; --quiet: #141413; --gone: #92928b;
   --past-bar: #3a3a38; --past-chip: #262625; --past-ink: #a9a9a2; --past-top: #4a2020; --past-top-ink: #dfc4c4;
 }
 :root[data-theme='light'] {
   color-scheme: light;
   --bg: #f4f0e8; --ink: #0d0d0d; --soft: #5c5a56; --card: #ebe6dc; --surface: #fbf9f4; --line: #b9b0a0; --hair: #cfc7b8; --edge: #8b857a;
-  --red-text: #b22222; --title: #b22222; --number: #8a5a00; --ring: #8a5a00;
+  --red-text: #b22222; --title: #b22222; --ring: #8a5a00;
   --chip: #fbf9f4; --quiet: #f0ebe1; --gone: #6e6b66;
   --past-bar: #55534f; --past-chip: #e0d9cc; --past-ink: #5c5a56; --past-top: #e6cbc5; --past-top-ink: #6b2a26;
 }
@@ -82,29 +84,6 @@ body:has(.events) { margin: 0; background: var(--bg); }
 
 /* ---------- Same frame as Kelati Eats: list on the left, big view on the right ---------- */
 .events .list { padding: 16px 16px 40px; }
-.events .site { position: sticky; top: 0; z-index: 2; padding: 16px 16px 12px; background: var(--bg); border-bottom: 1px solid var(--hair); }
-.events h1 { font: 400 42px/1 'Bebas Neue', Impact, sans-serif; }
-.events h1 span { color: var(--title); }
-.events .modes { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
-.events .modes a, .events .switch button { padding: 0 13px; border: 0; border-radius: 16px; background: var(--card); color: var(--ink); font: 700 11px/32px 'Space Mono', monospace; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; }
-.events .modes a[aria-current] { background: var(--red); color: var(--on-red); }
-.events .switch { display: flex; margin-left: auto; border-radius: 16px; background: var(--card); }
-.events .switch button { min-height: 32px; padding: 0 9px; letter-spacing: 0; }
-.events .switch button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
-.events .reach { display: flex; gap: 8px; margin-top: 12px; }
-.events .logo { display: grid; place-items: center; width: 76px; border-radius: 10px; background: var(--card); }
-.events .logo img { display: block; width: 58px; height: auto; }
-.events .total { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 12px; border-radius: 10px; background: var(--card); }
-.events .total b { font: 400 50px/1 'Bebas Neue', Impact, sans-serif; color: var(--number); }
-.events .total p { display: flex; justify-content: flex-end; gap: 6px; }
-.events .total small { display: none; font: 10px/1.35 'Space Mono', monospace; color: var(--soft); text-align: right; text-transform: uppercase; }
-.events .brand { display: flex; align-items: center; gap: 8px; }
-.events .brand h1 { flex: 1; }
-.events .icon { display: grid; place-items: center; flex: none; width: 38px; height: 38px; min-height: 0; padding: 0; border: 1px solid var(--hair); border-radius: 50%; background: var(--surface); color: var(--ink); }
-.events .icon:hover { border-color: var(--ink); }
-.events .icon svg { width: 18px; height: 18px; }
-.events .total .icon { width: 34px; height: 34px; }
-.events .total .icon svg { width: 15px; height: 15px; }
 .events .card { scroll-margin: 230px 0 40px; outline: 0 solid transparent; transition: box-shadow .3s; }
 .events .card.found { box-shadow: 0 0 0 3px var(--ring); }
 
@@ -138,16 +117,16 @@ body:has(.events) { margin: 0; background: var(--bg); }
 .events .key { display: flex; align-items: center; gap: 7px; margin: 12px 4px 0; font-size: 13px; color: var(--soft); }
 .events .key i { width: 14px; height: 14px; border-radius: 4px; background: var(--red); }
 
-@media (max-width: 899px) {
+@media (max-width: 760px) {
   .events[data-view='list'] .stage, .events[data-view='calendar'] .list { display: none; }
 }
-@media (min-width: 900px) {
+@media (min-width: 761px) {
   .events { display: grid; grid-template-columns: 400px minmax(0, 1fr); height: 100dvh; }
   .events .panel { overflow-y: auto; border-right: 1px solid var(--hair); scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
   .events .stage { overflow-y: auto; }
-  .events .switch { display: none; }
-  .events .total small { display: block; margin-bottom: 4px; }
-  .events .total .icon { width: 28px; height: 28px; }
+  .events .list { padding: 16px 20px 40px; }
+}
+@media (min-width: 1000px) {
   .events .month { --row: 96px; padding: 16px 16px 18px; }
   .events .month-bar h2 { font-size: 44px; }
   .events .grid { gap: 6px; }
