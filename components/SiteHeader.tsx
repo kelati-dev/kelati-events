@@ -37,7 +37,7 @@ function useTheme() {
   }
 }
 
-/** Copy of the header on kelati.media. Use the real one when this moves there. */
+/** Matches the header in kelati-dev/media-kit. If that one changes, change this too. */
 export default function SiteHeader({ view, setView, logo = LOGO }: {
   view: string; setView: (v: 'list' | 'calendar') => void; logo?: string
 }) {
@@ -52,9 +52,9 @@ export default function SiteHeader({ view, setView, logo = LOGO }: {
         <a className="icon" href={`mailto:${EMAIL}`} aria-label={`Email ${EMAIL}`} title={EMAIL}><Icon d={MAIL} /></a>
       </div>
       <div className="modes">
-        <a href="https://kelati.media/">Media</a>
-        <a href="https://kelati.media/eats">Eats</a>
-        <a href="https://kelati.media/events" aria-current="page">Events</a>
+        <a href="https://www.kelati.media/">Media</a>
+        <a href="https://www.kelati.media/eats/">Eats</a>
+        <a href="https://www.kelati.media/events/" aria-current="page">Events</a>
         <div className="switch" role="group" aria-label="View">
           {(['list', 'calendar'] as const).map((v) =>
             <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>{v}</button>)}

@@ -1,6 +1,7 @@
 /**
  * Clicks through the built site in a real browser with the clock frozen.
- * Run `npm run build` first. Usage: node tests/browser.mjs [base path, e.g. /events]
+ * Run `npm run build` first. Add "live" to serve it the way kelati.media does:
+ * the page at /events/, and its files at /_next and /events.json.
  */
 import assert from 'node:assert/strict'
 import { createServer } from 'node:http'
@@ -11,13 +12,17 @@ const handler = createRequire(import.meta.url)('serve-handler')
 
 // Fixed test data, so editing real events never breaks a test.
 const samples = JSON.parse(readFileSync(new URL('./sample-events.json', import.meta.url), 'utf8'))
-const base = process.argv[2] ?? ''
+const live = process.argv[2] === 'live'
+const path = live ? '/events/' : '/'
 const server = createServer((req, res) => {
-  if (base && !req.url.startsWith(base)) { res.statusCode = 404; return res.end('outside base path') }
-  req.url = req.url.slice(base.length) || '/'
+  if (live) {
+    const { pathname, search } = new URL(req.url, 'http://x')
+    if (pathname === '/events/') req.url = '/' + search
+    else if (!/^\/(_next\/|events\.json$|icon\.svg$)/.test(pathname)) { res.statusCode = 404; return res.end() }
+  }
   return handler(req, res, { public: 'out', trailingSlash: true })
 }).listen(0)
-const url = `http://127.0.0.1:${server.address().port}${base}/`
+const url = `http://127.0.0.1:${server.address().port}${path}`
 const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL })
 let passed = 0
 
@@ -30,6 +35,7 @@ async function open(time, query = '', options = {}) {
   await page.clock.install({ time: new Date(time) })
   page.events = 'events' in options ? options.events : samples
   await page.route('https://res.cloudinary.com/**', (r) => r.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg"/>' }))
+  await page.route('https://subscribe-forms.beehiiv.com/**', (r) => r.fulfill({ contentType: 'text/javascript', body: '' }))
   await page.route('**/events.json', (r) => (page.events ? r.fulfill({ json: page.events }) : r.fulfill({ status: 500 })))
   await page.goto(url + query)
   if (options.events !== null) await page.getByRole('navigation').waitFor()
@@ -194,12 +200,12 @@ try {
     assert.equal(await p.getByRole('link', { name: /^Email/ }).getAttribute('href'), 'mailto:kelati.media@gmail.com')
     assert.deepEqual(p.errors.filter((e) => !/Failed to load resource/.test(e)), [])
   })
-  await check('newsletter placeholder is last and inactive', async () => {
+  await check('the Beehiiv form is added once, after the events', async () => {
     const p = await open(TUE)
-    assert(await p.getByLabel('Email address').isDisabled())
+    assert.equal(await p.locator('.signup script[data-beehiiv-form]').count(), 1)
     assert(await p.evaluate(() => !!(document.querySelector('.signup').compareDocumentPosition([...document.querySelectorAll('article')].at(-1)) & 2)))
   })
-  console.log(`\n${passed} browser checks passed at ${base || '/'}`)
+  console.log(`\n${passed} browser checks passed at ${path}`)
 } finally {
   await browser.close()
   server.close()
