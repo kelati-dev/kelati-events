@@ -56,9 +56,10 @@ export default function SiteHeader({ view, setView, logo = LOGO }: {
         </div>
       </div>
       <div className="modes">
-        <a className="mode" href="https://www.kelati.media/">Media</a>
+        <a className="mode" href="https://www.kelati.media/">Home</a>
         <a className="mode" href="https://www.kelati.media/eats/">Eats</a>
         <a className="mode" href="https://www.kelati.media/events/" aria-current="page">Events</a>
+        <a className="mode" href="https://www.kelati.media/work/">Work</a>
         <div className="view-switch" role="group" aria-label="View">
           <button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')}>List</button>
           <button type="button" aria-pressed={view === 'calendar'} onClick={() => setView('calendar')}>Month</button>
