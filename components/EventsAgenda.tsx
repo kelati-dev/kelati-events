@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  addDays, eventsFor, groupEvents, hasEnded, isMultiDay, nextWeekendWithEvents, readUrl, rollSamples,
+  priceLevel, addDays, eventsFor, groupEvents, hasEnded, isMultiDay, nextWeekendWithEvents, readUrl, rollSamples,
   seattleNow, shortDate, weekendLabel, weekendOf, weekendStatus, whenLabel, writeUrl,
   type EventEntry, type Group, type Now,
 } from '../lib/agenda.ts'
@@ -192,12 +192,14 @@ function Section({ group, thursday, past }: { group: Group; thursday: string; pa
 
 function Card({ event: e, past, showDay }: { event: EventEntry; past: boolean; showDay?: boolean }) {
   // Sponsored events link to Kelati's own affiliate link, not the organizer's page.
+  const level = priceLevel(e.price)
   const linkText = e.sponsored ? 'Get tickets' : 'Organizer page'
   return (
     <article id={cardId(e)} tabIndex={-1} className={`card${past ? ' over' : ''}${e.sponsored ? ' sponsored' : ''}`}>
       <div className="labels">
         {e.sponsored && <b className="ad">Sponsored</b>}
-        {!e.sponsored && <b className={e.free ? 'free' : 'paid'}>{e.free ? 'Free' : `Paid${e.price ? ` · ${e.price}` : ''}`}</b>}
+        {!e.sponsored && e.free && <b className="free">Free</b>}
+        {!e.sponsored && !e.free && level && <b className="paid" role="img" aria-label={`Price: ${e.price}`} title={e.price}>{level}</b>}
         {e.sample && <b className="sample">Sample</b>}
         {past && <b className="sample">Ended</b>}
       </div>

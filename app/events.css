@@ -11,7 +11,7 @@ body:has(.events) { margin: 0; background: var(--bg); }
 :root {
   color-scheme: dark;
   --bg: #0d0d0d; --ink: #f4f0e8; --soft: #cbc6bd; --card: #1c1c1b; --surface: #111111; --line: #494949; --hair: #2c2c2a; --edge: #8b8b86;
-  --red-text: #ff7f78; --title: #de5454; --ring: #ffca6f;
+  --red-text: #ff7f78; --title: #de5454; --ring: #e8a020;
   --chip: #333331; --quiet: #141413; --gone: #92928b;
   --past-bar: #3a3a38; --past-chip: #262625; --past-ink: #a9a9a2; --past-top: #4a2020; --past-top-ink: #dfc4c4;
 }
@@ -23,7 +23,7 @@ body:has(.events) { margin: 0; background: var(--bg); }
   --past-bar: #55534f; --past-chip: #e0d9cc; --past-ink: #5c5a56; --past-top: #e6cbc5; --past-top-ink: #6b2a26;
 }
 .events {
-  --red: #b22222; --on-red: #f4f0e8; --mark: #ffca6f;
+  --red: #b22222; --on-red: #f4f0e8; --mark: #e8a020;
     color: var(--ink); font: 16px/1.5 'DM Sans', system-ui, sans-serif; 
 }
 .events * { box-sizing: border-box; min-width: 0; }
@@ -56,6 +56,7 @@ body:has(.events) { margin: 0; background: var(--bg); }
 
 .events .card { margin-top: 10px; padding: 16px 18px; border-radius: 10px; background: var(--card); }
 .events .labels { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.events .labels:empty { display: none; }
 .events .labels b { padding: 2px 9px; border-radius: 5px; font-size: 13px; }
 .events .free { background: var(--mark); color: #1c1c1b; }
 .events .paid { background: var(--ink); color: var(--bg); }

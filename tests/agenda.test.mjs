@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
-  endedSeasons, eventsFor, eventsOn, findProblems, groupEvents, hasEnded, monthDays, readUrl, rollSamples, seattleNow,
+  endedSeasons, eventsFor, eventsOn, findProblems, groupEvents, hasEnded, monthDays, priceLevel, readUrl, rollSamples, seattleNow,
   weekendLabel, weekendOf, weekendStatus, whenLabel, writeUrl,
 } from '../lib/agenda.ts'
 
@@ -115,4 +115,11 @@ test('only season-long events that are over get removed', () => {
     { ...base, name: 'old weekend', endDate: '2027-01-10' }, { ...base, name: 'old day' },
   ]
   assert.deepEqual(endedSeasons(list, '2027-01-16').map((e) => e.name), ['over'])
+})
+
+test('prices turn into dollar signs', () => {
+  const levels = { $10: '$', $25: '$', 'From $37.42': '$$', $60: '$$', 'From $113': '$$$', $149: '$$$$', '$1,200': '$$$$' }
+  for (const [price, level] of Object.entries(levels)) assert.equal(priceLevel(price), level)
+  assert.equal(priceLevel(undefined), '')
+  assert.equal(findProblems([{ ...base, free: false, price: 'cheap' }]).length, 1)
 })

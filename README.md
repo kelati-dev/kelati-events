@@ -68,11 +68,11 @@ Everything is in `public/events.json`. On GitHub:
 | `name`, `venue`, `highlight`, `startDate`, `startTime`, `free` | Required |
 | `endDate` | Multi-day events only |
 | `endTime` | Optional. Without it, the event stays listed until the day is over |
-| `price` | Paid events only. Optional |
+| `price` | Paid events only: the lowest price, like `"$18"` or `"From $30"`. The card shows $ (up to $25), $$ (up to $60), $$$ (up to $120) or $$$$. Without it, no price label shows |
 | `link` | Leave the line out if there isn't one |
 | `short` | Optional. A couple of words for the calendar, like "SantaCon". Without it, the full name shows |
 | `topPick` | Optional. `true` puts the event first on its day, in red |
-| `sponsored` | Optional. `true` for paid partnerships: a red card that says Sponsored instead of Free or Paid. Put your own affiliate link in `link`; the card shows it as “Get tickets” |
+| `sponsored` | Optional. `true` for paid partnerships: a red card that says Sponsored instead of Free or a price. Put your own affiliate link in `link`; the card shows it as “Get tickets” |
 | `sample` | Demo events only. Leave it out for real ones |
 
 To add several at once and clear out season-long events that have ended, paste a list into `npm run update-events` (see the top of `scripts/update-events.mjs`).

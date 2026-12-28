@@ -55,6 +55,7 @@
     "venue": "Substation, Fremont",
     "highlight": "Electronic night with Sam Binga and Klippee. Ages 21+.",
     "free": false,
+    "price": "From $38",
     "link": "https://www.eventbrite.com/e/the-glitch-mob-nye-with-sam-binga-tickets-1984823079260",
     "short": "Glitch Mob"
   },
@@ -66,6 +67,7 @@
     "venue": "Kremwerk, Denny Triangle",
     "highlight": "Three rooms of music and a champagne toast at midnight. Ages 21+.",
     "free": false,
+    "price": "$39.80",
     "link": "https://www.kremwerk.com/upcoming/2026/12/31/shine-new-years-eve-2027",
     "short": "SHINE"
   },
@@ -98,6 +100,7 @@
     "venue": "Monkey Loft, SoDo",
     "highlight": "Crossfader takes over with house, techno, hip-hop and drum and bass. Ages 21+.",
     "free": false,
+    "price": "From $43.61",
     "link": "https://www.eventbrite.com/e/crossfader-nye-at-monkey-loft-tickets-2004935082804",
     "short": "Monkey Loft"
   },
@@ -109,6 +112,7 @@
     "venue": "Level 1, Downtown",
     "highlight": "Reggaeton, hip-hop and regional Mexican music. Wear silver, white or anything glam. Ages 21+.",
     "free": false,
+    "price": "From $42",
     "link": "https://level1seattle.com/events/NYE-2027",
     "short": "11:59 NYE"
   },
@@ -120,6 +124,7 @@
     "venue": "Monkey Loft, SoDo",
     "highlight": "Still up, or just up? New Year's Day dance party from 4 AM to 4 PM. Ages 21+.",
     "free": false,
+    "price": "From $37.42",
     "link": "https://www.eventbrite.com/e/the-breakfast-club-new-years-day-2027-tickets-2001420907812",
     "short": "4 AM party",
     "topPick": true
@@ -133,6 +138,7 @@
     "venue": "Woodland Park Zoo",
     "highlight": "Glowing lantern animals from every continent. Last entry 8:30 PM. Closed Mon-Wed in January.",
     "free": false,
+    "price": "Up to $55",
     "link": "https://tickets.zoo.org/events/0197f61b-a37e-4e6e-75c9-6ba761d94ab8"
   },
   {
@@ -155,6 +161,7 @@
     "venue": "Pier 55 or Lake Union Park",
     "highlight": "Watch the fireworks from the water on a 21+ cruise with a DJ.",
     "free": false,
+    "price": "$149",
     "link": "https://www.argosycruises.com/cruises/new-years-eve-cruises/",
     "short": "NYE cruise"
   },

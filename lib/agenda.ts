@@ -14,6 +14,7 @@ export type EventEntry = {
   venue: string
   highlight: string
   free: boolean
+  /** The lowest price, like "$18" or "From $30". The card shows it as $ to $$$$. */
   price?: string
   link?: string
   sample?: boolean
@@ -188,6 +189,13 @@ export function whenLabel(e: EventEntry) {
   return isMultiDay(e) ? `${dayDate(e.startDate)} – ${dayDate(e.endDate!)}\n${hours} daily` : hours
 }
 
+/** $ up to $25, $$ up to $60, $$$ up to $120, $$$$ above. Empty when the price isn't known. */
+export function priceLevel(price?: string) {
+  const amount = Number(price?.match(/\$\s?([\d,]+(?:\.\d+)?)/)?.[1].replaceAll(',', ''))
+  if (!amount) return ''
+  return '$'.repeat(amount <= 25 ? 1 : amount <= 60 ? 2 : amount <= 120 ? 3 : 4)
+}
+
 /* ---------- Checking events.json ---------- */
 
 /** Returns plain-English problems. Any problem stops the build, so a typo can't go live. */
@@ -207,7 +215,7 @@ export function findProblems(data: unknown): string[] {
     if (e.endTime !== undefined && (typeof e.endTime !== 'string' || !TIME.test(e.endTime))) say('"endTime" must be 24-hour time like "21:00".')
     if (typeof e.free !== 'boolean') say('"free" must be true or false, without quotes.')
     if (e.free === true && e.price) say('is marked free but also has a "price".')
-    if (e.price !== undefined && typeof e.price !== 'string') say('"price" must be in quotes, like "$18".')
+    if (e.price !== undefined && (typeof e.price !== 'string' || !priceLevel(e.price))) say('"price" must be a dollar amount in quotes, like "$18".')
     if (e.link !== undefined && !/^https?:\/\/\S+$/.test(String(e.link))) say('"link" must start with https://. Remove the line if there is no link.')
     if (e.sample !== undefined && typeof e.sample !== 'boolean') say('"sample" must be true or false, without quotes.')
     if (e.sponsored !== undefined && typeof e.sponsored !== 'boolean') say('"sponsored" must be true or false, without quotes.')
