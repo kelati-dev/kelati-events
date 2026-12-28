@@ -38,8 +38,8 @@ export default function MonthCalendar({ events, now, thursday, freeOnly, openEve
             <div key={date} className={cls}>
               <time dateTime={date} aria-label={longDate(date) + (date === now.date ? ', today' : '')}>{Number(date.slice(8))}</time>
               {on.slice(0, MAX).map((e) => (
-                <button key={e.name} type="button" title={e.name} aria-label={`${e.name}, ${longDate(date)}`}
-                  className={[e.topPick && 'top', hasEnded(e, now) && 'ended-chip'].filter(Boolean).join(' ')}
+                <button key={e.name} type="button" title={e.name} aria-label={`${e.name}, ${longDate(date)}${e.sponsored ? ', sponsored' : ''}`}
+                  className={[e.sponsored ? 'sponsored' : e.topPick && 'top', hasEnded(e, now) && 'ended-chip'].filter(Boolean).join(' ')}
                   onClick={() => openEvent(e, date)}><span>{e.short ?? e.name}</span><small>{startLabel(e)}</small></button>
               ))}
               {on.length > MAX && <button type="button" className="more" aria-label={`${on.length - MAX} more on ${longDate(date)}`}
@@ -55,12 +55,12 @@ export default function MonthCalendar({ events, now, thursday, freeOnly, openEve
             const weekend = weekendOf(now.date)
             const date = lastDay(e) < now.date ? lastDay(e) : e.startDate > now.date ? e.startDate
               : lastDay(e) >= weekend ? weekend : lastDay(e)
-            return <button key={e.name} type="button" onClick={() => openEvent(e, date)}>
+            return <button key={e.name} type="button" className={e.sponsored ? 'sponsored' : undefined} onClick={() => openEvent(e, date)}>
               {e.name} <small>{lastDay(e) < now.date ? 'ended' : 'to'} {shortDate(lastDay(e))}</small></button>
           })}
         </div>
       )}
-      <p className="key"><i aria-hidden="true" />Top pick</p>
+      <p className="key"><i aria-hidden="true" />Top pick{days.some((d) => eventsOn(listed, d).some((e) => e.sponsored)) || season.some((e) => e.sponsored) ? <><i className="ad" aria-hidden="true" />Sponsored</> : null}</p>
     </section>
   )
 }

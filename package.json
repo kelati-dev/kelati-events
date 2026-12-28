@@ -12,6 +12,7 @@
     "build": "next build",
     "preview": "node scripts/preview.mjs",
     "check": "node scripts/check-events.mjs",
+    "update-events": "node scripts/update-events.mjs",
     "test": "node --test tests/agenda.test.mjs",
     "test:browser": "node tests/browser.mjs",
     "claude-preview": "node scripts/claude-preview.mjs"

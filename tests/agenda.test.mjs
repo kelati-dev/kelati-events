@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
-  eventsFor, findProblems, groupEvents, hasEnded, monthDays, readUrl, rollSamples, seattleNow,
+  endedSeasons, eventsFor, eventsOn, findProblems, groupEvents, hasEnded, monthDays, readUrl, rollSamples, seattleNow,
   weekendLabel, weekendOf, weekendStatus, whenLabel, writeUrl,
 } from '../lib/agenda.ts'
 
@@ -101,4 +101,18 @@ test('the calendar shows Thursday to Sunday for every weekend touching the month
   assert.deepEqual([dec.length, dec[0], dec.at(-1)], [20, '2026-12-03', '2027-01-03'])
   const nov = monthDays('2026-11') // Nov 1 is a Sunday, Nov 30 a Monday
   assert.deepEqual([nov.length, nov[0], nov.at(-1)], [20, '2026-10-29', '2026-11-29'])
+})
+
+test('sponsored events come after top picks and before the rest', () => {
+  const day = [{ ...base, name: 'plain', startTime: '09:00' }, { ...base, name: 'ad', sponsored: true }, { ...base, name: 'top', topPick: true }]
+  assert.deepEqual(eventsOn(day, base.startDate).map((e) => e.name), ['top', 'ad', 'plain'])
+  assert.match(findProblems([{ ...base, sponsored: 'yes' }]).join(), /sponsored/)
+})
+
+test('only season-long events that are over get removed', () => {
+  const list = [
+    { ...base, name: 'over', endDate: '2027-01-15' }, { ...base, name: 'last day', endDate: '2027-01-16' },
+    { ...base, name: 'old weekend', endDate: '2027-01-10' }, { ...base, name: 'old day' },
+  ]
+  assert.deepEqual(endedSeasons(list, '2027-01-16').map((e) => e.name), ['over'])
 })

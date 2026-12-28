@@ -21,6 +21,8 @@ export type EventEntry = {
   short?: string
   /** Shown first, in red, on the calendar. */
   topPick?: boolean
+  /** A paid partnership. Labeled "Sponsored" and shown in the brand red, with Kelati's affiliate link in `link`. */
+  sponsored?: boolean
 }
 
 export type Now = { date: string; time: string }
@@ -106,10 +108,14 @@ export function monthDays(month: string) {
   }
   return days
 }
-/** Top picks first, then by start time. */
+/** Season-long events that are over. The daily update takes these out; past weekends keep the rest. */
+export const endedSeasons = (events: EventEntry[], today: string) => events.filter((e) => isSeasonLong(e) && lastDay(e) < today)
+
+const rank = (e: EventEntry) => (e.topPick ? 0 : e.sponsored ? 1 : 2)
+/** Top picks first, then sponsored, then by start time. */
 export const eventsOn = (events: EventEntry[], date: string) =>
   events.filter((e) => !isSeasonLong(e) && e.startDate <= date && lastDay(e) >= date)
-    .sort((a, b) => Number(!!b.topPick) - Number(!!a.topPick) || a.startTime.localeCompare(b.startTime))
+    .sort((a, b) => rank(a) - rank(b) || a.startTime.localeCompare(b.startTime))
 
 /** First later weekend with something on, for the empty state's shortcut. */
 export function nextWeekendWithEvents(events: EventEntry[], after: string, freeOnly: boolean) {
@@ -187,7 +193,7 @@ export function whenLabel(e: EventEntry) {
 /** Returns plain-English problems. Any problem stops the build, so a typo can't go live. */
 export function findProblems(data: unknown): string[] {
   if (!Array.isArray(data)) return ['events.json must be a list that starts with [ and ends with ].']
-  const known = ['name', 'startDate', 'endDate', 'startTime', 'endTime', 'venue', 'highlight', 'free', 'price', 'link', 'sample', 'short', 'topPick']
+  const known = ['name', 'startDate', 'endDate', 'startTime', 'endTime', 'venue', 'highlight', 'free', 'price', 'link', 'sample', 'short', 'topPick', 'sponsored']
   return data.flatMap((e, i) => {
     if (!e || typeof e !== 'object') return [`Event ${i + 1}: must be wrapped in { }.`]
     const out: string[] = []
@@ -204,6 +210,7 @@ export function findProblems(data: unknown): string[] {
     if (e.price !== undefined && typeof e.price !== 'string') say('"price" must be in quotes, like "$18".')
     if (e.link !== undefined && !/^https?:\/\/\S+$/.test(String(e.link))) say('"link" must start with https://. Remove the line if there is no link.')
     if (e.sample !== undefined && typeof e.sample !== 'boolean') say('"sample" must be true or false, without quotes.')
+    if (e.sponsored !== undefined && typeof e.sponsored !== 'boolean') say('"sponsored" must be true or false, without quotes.')
     for (const key of Object.keys(e)) if (!known.includes(key)) say(`"${key}" is not a field this calendar knows. Check the spelling.`)
     if (isDate(e.startDate)) {
       const end = isDate(e.endDate) ? e.endDate : e.startDate

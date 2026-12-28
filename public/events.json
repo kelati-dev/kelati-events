@@ -1,5 +1,17 @@
 [
   {
+    "name": "KPop Demon Hunters at Immersive Gamebox",
+    "startDate": "2027-01-16",
+    "startTime": "10:00",
+    "endTime": "21:00",
+    "venue": "Westfield Southcenter, Tukwila",
+    "highlight": "First day to play the 60-minute game for 2 to 6 people. January is early access; regular tickets start in February.",
+    "free": false,
+    "link": "https://immersivegamebox.creatr.me/kelati.media",
+    "short": "KPop Hunters",
+    "sponsored": true
+  },
+  {
     "name": "New Year's Eve at Seattle Center",
     "startDate": "2026-12-31",
     "startTime": "20:00",
@@ -17,11 +29,12 @@
     "startTime": "20:00",
     "endTime": "02:00",
     "venue": "Pacific Place, Downtown",
-    "highlight": "Mall rave with Cheat Codes and a midnight ball drop. RSVP for free entry before 10 PM. Ages 21+.",
-    "free": true,
-    "link": "https://posh.vip/e/wrg-presents-sea-nye-2027",
+    "highlight": "Mall rave with Cheat Codes and a midnight ball drop. The free guest list is full; tickets start at $30. Ages 21+.",
+    "free": false,
+    "link": "https://posh.vip/f/fbb87?t=tfb",
     "short": "SEA NYE",
-    "topPick": true
+    "price": "From $30",
+    "sponsored": true
   },
   {
     "name": "SLANDER NYE",
@@ -233,17 +246,6 @@
     "link": "https://www.seattlecenter.com/events/featured-events/winterfest"
   },
   {
-    "name": "Snowflake Lane",
-    "startDate": "2026-11-27",
-    "endDate": "2026-12-24",
-    "startTime": "19:00",
-    "endTime": "19:30",
-    "venue": "Bellevue Way, by Bellevue Square",
-    "highlight": "Nightly parade with drummers, dancers and falling snow. Last show is Christmas Eve.",
-    "free": true,
-    "link": "https://www.visitbellevue.com/events/annual-events/snowflake-lane/"
-  },
-  {
     "name": "WildLanterns Night Owls (21+)",
     "startDate": "2026-12-18",
     "startTime": "16:00",
@@ -308,17 +310,6 @@
     "link": "https://waterfrontparkseattle.org/blog/program/pier-66-activations/",
     "short": "Pier 66 market",
     "topPick": true
-  },
-  {
-    "name": "Free Ice Rink",
-    "startDate": "2026-12-12",
-    "endDate": "2026-12-20",
-    "startTime": "12:00",
-    "endTime": "17:00",
-    "venue": "Occidental Square, Pioneer Square",
-    "highlight": "Skate for free, with skates to borrow.",
-    "free": true,
-    "link": "https://pioneersquare.org/our-events/pop-up-ice-skating-rink-at-occidental-square/"
   },
   {
     "name": "Occidental Square Holiday Bazaar",

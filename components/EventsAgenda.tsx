@@ -191,10 +191,13 @@ function Section({ group, thursday, past }: { group: Group; thursday: string; pa
 }
 
 function Card({ event: e, past, showDay }: { event: EventEntry; past: boolean; showDay?: boolean }) {
+  // Sponsored events link to Kelati's own affiliate link, not the organizer's page.
+  const linkText = e.sponsored ? 'Get tickets' : 'Organizer page'
   return (
-    <article id={cardId(e)} tabIndex={-1} className={past ? 'card over' : 'card'}>
+    <article id={cardId(e)} tabIndex={-1} className={`card${past ? ' over' : ''}${e.sponsored ? ' sponsored' : ''}`}>
       <div className="labels">
-        <b className={e.free ? 'free' : 'paid'}>{e.free ? 'Free' : `Paid${e.price ? ` · ${e.price}` : ''}`}</b>
+        {e.sponsored && <b className="ad">Sponsored</b>}
+        {!e.sponsored && <b className={e.free ? 'free' : 'paid'}>{e.free ? 'Free' : `Paid${e.price ? ` · ${e.price}` : ''}`}</b>}
         {e.sample && <b className="sample">Sample</b>}
         {past && <b className="sample">Ended</b>}
       </div>
@@ -203,8 +206,8 @@ function Card({ event: e, past, showDay }: { event: EventEntry; past: boolean; s
       <p className="venue">{e.venue}</p>
       <p className="highlight">{e.highlight}</p>
       {e.link && (
-        <a href={e.link} target="_blank" rel="noopener noreferrer" aria-label={`Organizer page for ${e.name} (opens in a new tab)`}>
-          Organizer page ↗
+        <a href={e.link} target="_blank" rel={`noopener noreferrer${e.sponsored ? ' sponsored' : ''}`} aria-label={`${linkText} for ${e.name} (opens in a new tab)`}>
+          {linkText} ↗
         </a>
       )}
     </article>
