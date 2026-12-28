@@ -192,6 +192,10 @@ export function whenLabel(e: EventEntry) {
 /** A dollar amount like "$18", "$30+" or "≤$55", or $ to $$$$ when only the rough price is known. */
 const PRICE = /^(\${1,4}|≤?\$\d[\d,]*(\.\d\d)?\+?)$/
 
+/** Rounds to the nearest dollar for the card: "$43.61+" becomes "$44+". */
+export const roundPrice = (price: string) =>
+  price.replace(/\d[\d,]*\.\d+/, (n) => Math.round(Number(n.replaceAll(',', ''))).toLocaleString('en-US'))
+
 /* ---------- Checking events.json ---------- */
 
 /** Returns plain-English problems. Any problem stops the build, so a typo can't go live. */

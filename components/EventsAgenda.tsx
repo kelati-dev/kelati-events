@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  addDays, eventsFor, groupEvents, hasEnded, isMultiDay, nextWeekendWithEvents, readUrl, rollSamples,
+  roundPrice, addDays, eventsFor, groupEvents, hasEnded, isMultiDay, nextWeekendWithEvents, readUrl, rollSamples,
   seattleNow, shortDate, weekendLabel, weekendOf, weekendStatus, whenLabel, writeUrl,
   type EventEntry, type Group, type Now,
 } from '../lib/agenda.ts'
@@ -203,7 +203,7 @@ function Card({ event: e, past, showDay }: { event: EventEntry; past: boolean; s
       <div className="labels">
         {e.sponsored && <b className="ad">Sponsored</b>}
         {!e.sponsored && e.free && <b className="free">Free</b>}
-        {!e.sponsored && !e.free && e.price && <b className="paid" role="img" aria-label={priceWords(e.price)}>{e.price}</b>}
+        {!e.sponsored && !e.free && e.price && <b className="paid" role="img" aria-label={priceWords(roundPrice(e.price))}>{roundPrice(e.price)}</b>}
         {e.sample && <b className="sample">Sample</b>}
         {past && <b className="sample">Ended</b>}
       </div>

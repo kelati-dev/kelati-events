@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
-  endedSeasons, eventsFor, eventsOn, findProblems, groupEvents, hasEnded, monthDays, readUrl, rollSamples, seattleNow,
+  endedSeasons, eventsFor, eventsOn, findProblems, groupEvents, hasEnded, monthDays, readUrl, rollSamples, roundPrice, seattleNow,
   weekendLabel, weekendOf, weekendStatus, whenLabel, writeUrl,
 } from '../lib/agenda.ts'
 
@@ -121,4 +121,9 @@ test('a price is an amount, or dollar signs when the amount is unknown', () => {
   const problems = (price) => findProblems([{ ...base, free: false, price }]).length
   for (const price of ['$10', '$39.80', '$30+', '≤$55', '$1,200', '$', '$$$$']) assert.equal(problems(price), 0, price)
   for (const price of ['cheap', 'From $30', '18', '$$$$$', 18]) assert.equal(problems(price), 1, String(price))
+})
+
+test('prices round to the nearest dollar', () => {
+  const rounded = { '$39.80': '$40', '$43.61+': '$44+', '$37.42+': '$37+', '≤$55': '≤$55', '$1,199.50': '$1,200', $$$: '$$$' }
+  for (const [price, label] of Object.entries(rounded)) assert.equal(roundPrice(price), label)
 })
