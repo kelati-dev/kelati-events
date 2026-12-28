@@ -32,6 +32,7 @@ body:has(.events) { margin: 0; background: var(--bg); }
 .events button { font: inherit; color: inherit; cursor: pointer; min-height: 44px; }
 
 .events .loading { padding: 40px 0; color: var(--soft); }
+.events .intro { margin: 0 0 18px; font-size: 15px; line-height: 1.55; color: var(--ink); }   /* same intro style as kelati.media/work */
 
 .events .weekend { display: grid; grid-template-columns: 48px 1fr 48px; align-items: center; padding: 8px; border-radius: 12px; background: var(--red); color: var(--on-red); text-align: center; }
 .events .weekend.past { background: var(--past-bar); }

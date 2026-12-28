@@ -95,6 +95,7 @@ export default function EventsAgenda({ eventsUrl, logo }: { eventsUrl: string; l
       <div className="panel" ref={listRef}>
         <SiteHeader view={view} setView={setView} logo={logo} />
         <div className="list">
+          <p className="intro">This page only lists weekend events in Seattle, Thursday through Sunday. Sign up below to get the list in your inbox.</p>
           {now && events
             ? <Agenda {...{ events, now, freeOnly, show, thursday }} />
             : failed
