@@ -127,3 +127,8 @@ test('prices round to the nearest dollar', () => {
   const rounded = { '$39.80': '$40', '$43.61+': '$44+', '$37.42+': '$37+', '≤$55': '≤$55', '$1,199.50': '$1,200', $$$: '$$$' }
   for (const [price, label] of Object.entries(rounded)) assert.equal(roundPrice(price), label)
 })
+
+test('every paid event needs a price, unless it is sponsored', () => {
+  assert.equal(findProblems([{ ...base, free: false }]).length, 1)
+  assert.equal(findProblems([{ ...base, free: false, sponsored: true }]).length, 0)
+})

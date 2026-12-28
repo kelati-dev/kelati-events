@@ -28,6 +28,7 @@
     "venue": "Woodland Park Zoo, Phinney Ridge",
     "highlight": "Adults-only lantern walk with seasonal cocktails and themed bars. Ages 21+.",
     "free": false,
+    "price": "≤$55",
     "link": "https://zoo.org/wildlanterns/",
     "short": "Night Owls"
   },
@@ -38,6 +39,7 @@
     "venue": "Neumos, Capitol Hill",
     "highlight": "Throwback dance party in the main Neumos room.",
     "free": false,
+    "price": "$",
     "link": "https://www.axs.com/venues/102495/neumos-seattle-tickets",
     "short": "90s vs 2000s"
   },
@@ -48,6 +50,7 @@
     "venue": "The Showbox, Downtown",
     "highlight": "Electronic show on the Showbox dance floor.",
     "free": false,
+    "price": "$$",
     "link": "https://www.axs.com/venues/101491/the-showbox-seattle-tickets",
     "short": "Jkyl & Hyde"
   },
@@ -69,6 +72,7 @@
     "venue": "Neumos, Capitol Hill",
     "highlight": "Seattle-rooted collective mixing Caribbean, West African, Latin, funk and soul, with Wasabi Samba and The Pazific. Ages 21+.",
     "free": false,
+    "price": "$",
     "link": "https://www.neumos.com/events/detail/r-e-p-o-s-a-d-o-tickets-1708186",
     "short": "REPOSADO"
   },
@@ -79,6 +83,7 @@
     "venue": "Showbox SoDo, SoDo",
     "highlight": "Electronic tour stop with iKeda in a standing-room venue. All ages to enter, 21+ to drink.",
     "free": false,
+    "price": "$$$",
     "link": "https://www.axs.com/events/1612155/ninajirachi-tickets",
     "short": "Ninajirachi"
   },
@@ -240,6 +245,7 @@
     "venue": "The Crocodile, Belltown",
     "highlight": "MLK weekend night centered on Black music and the sounds that shaped the culture. Ages 21+.",
     "free": false,
+    "price": "$",
     "link": "https://calendar.thecrocodile.com/shows/familiar-faces-house-of-us-15-jan",
     "short": "Familiar Faces"
   },
@@ -328,6 +334,7 @@
     "venue": "Climate Pledge Arena, Seattle Center",
     "highlight": "Trick-shot basketball show at Climate Pledge Arena.",
     "free": false,
+    "price": "$",
     "link": "https://climatepledgearena.com/event/harlem-globetrotters-27/",
     "short": "Globetrotters"
   },
@@ -349,6 +356,7 @@
     "venue": "The Showbox, Downtown",
     "highlight": "Neil Diamond tribute singalong on a standing dance floor. Ages 21+.",
     "free": false,
+    "price": "$",
     "link": "https://www.axs.com/venues/101491/the-showbox-seattle-tickets",
     "short": "Super Diamond"
   },
@@ -404,6 +412,7 @@
     "venue": "Barboza, Capitol Hill",
     "highlight": "Intimate underground hip-hop show in the Barboza basement room. Ages 21+.",
     "free": false,
+    "price": "$",
     "link": "https://www.axs.com/events/1692185/sage-francis-tickets",
     "short": "Sage Francis"
   },
@@ -414,6 +423,7 @@
     "venue": "The Showbox, Downtown",
     "highlight": "Disappear Here ten-year anniversary tour in a standing downtown room.",
     "free": false,
+    "price": "$$",
     "link": "https://www.showboxpresents.com/events/detail/1605520",
     "short": "Bad Suns"
   },
@@ -446,6 +456,7 @@
     "venue": "WAMU Theater, SoDo",
     "highlight": "Big-room dubstep and bass show with Modal Nodes, St. Mary and Liu Kang. All ages, 21+ to drink.",
     "free": false,
+    "price": "$$",
     "link": "https://www.wamutheater.com/events/level-up-2026",
     "short": "LEVEL UP"
   },
@@ -500,6 +511,7 @@
     "venue": "Barboza, Capitol Hill",
     "highlight": "Intimate concert by the brother duo, with special guests. All ages to enter, 21+ to drink.",
     "free": false,
+    "price": "$$",
     "link": "https://www.axs.com/events/1718690/nat-alex-wolff-tickets",
     "short": "Nat & Alex"
   },
@@ -594,6 +606,7 @@
     "venue": "Neumos, Capitol Hill",
     "highlight": "Balloon drop at midnight. Ages 21+.",
     "free": false,
+    "price": "$",
     "link": "https://www.axs.com/events/1735830/the-official-neumos-barboza-nye-party-tickets",
     "short": "Neumos NYE"
   },
@@ -677,6 +690,7 @@
     "venue": "Lumen Field, SODO",
     "highlight": "The Seahawks' first ever Christmas Day game.",
     "free": false,
+    "price": "$$$",
     "link": "https://www.seahawks.com/news/seahawks-2026-schedule-announced-highlighted-by-christmas-night-game",
     "short": "Hawks vs Rams",
     "topPick": true
@@ -700,6 +714,7 @@
     "venue": "Kalabaw Bar & Thai Kitchen, Belltown",
     "highlight": "Afrobeats and dancehall all night. Ages 18+.",
     "free": false,
+    "price": "$",
     "link": "https://www.eventbrite.com/e/detty-december-party-in-seattle-tickets-2004341738094",
     "short": "Detty party",
     "topPick": true
@@ -712,6 +727,7 @@
     "venue": "Seattle Center",
     "highlight": "Last chance for the European-style Christmas village.",
     "free": false,
+    "price": "$",
     "link": "https://www.seattlecenter.com/events/featured-events/winterfest",
     "short": "Xmas Market"
   },
@@ -722,6 +738,7 @@
     "venue": "Nectar Lounge, Fremont",
     "highlight": "Seattle hip-hop duo with Karma Knows. Music at 8 PM, ages 21+.",
     "free": false,
+    "price": "$",
     "link": "https://www.tixr.com/groups/nectarlounge/events/knowmads-with-karma-knows-213959",
     "short": "KnowMads",
     "topPick": true
@@ -765,6 +782,7 @@
     "venue": "Woodland Park Zoo",
     "highlight": "Adults-only night at the zoo's lantern festival.",
     "free": false,
+    "price": "≤$55",
     "link": "https://zoo.org/event/wildlanterns-21-night-owls/",
     "short": "Wild Lanterns",
     "topPick": true
@@ -777,6 +795,7 @@
     "venue": "Pioneer Square",
     "highlight": "Christmas-themed pub crawl through Pioneer Square bars.",
     "free": false,
+    "price": "$",
     "link": "https://seattlesantacon.org/",
     "short": "SantaCon",
     "topPick": true
@@ -788,6 +807,7 @@
     "venue": "Climate Pledge Arena",
     "highlight": "College basketball: Seattle U vs WSU and UW vs Baylor.",
     "free": false,
+    "price": "$",
     "short": "College hoops"
   },
   {
@@ -808,6 +828,7 @@
     "venue": "Climate Pledge Arena",
     "highlight": "Seattle's pro women's hockey team opens its home season.",
     "free": false,
+    "price": "$",
     "short": "Torrent opener"
   },
   {
@@ -842,6 +863,7 @@
     "venue": "Pioneer Square",
     "highlight": "Christmas-themed pub crawl through Pioneer Square bars.",
     "free": false,
+    "price": "$",
     "link": "https://seattlesantacon.org/",
     "short": "SantaCon"
   },
@@ -863,6 +885,7 @@
     "venue": "WAMU Theater, SODO",
     "highlight": "Holiday EDM party with Two Friends, NGHTMRE and SIPPY.",
     "free": false,
+    "price": "$$",
     "link": "https://www.wamutheater.com/events/more-the-merrier-2026",
     "short": "More the Merrier",
     "topPick": true
@@ -874,6 +897,7 @@
     "venue": "Gas Works Park, Wallingford",
     "highlight": "Festive 5K for the Arthritis Foundation. Check-in from 7 AM.",
     "free": false,
+    "price": "$",
     "link": "https://events.arthritis.org/jbrseattle",
     "short": "Jingle 5K"
   },
@@ -884,6 +908,7 @@
     "venue": "Lumen Field, SODO",
     "highlight": "Sunday home game against New York.",
     "free": false,
+    "price": "$$$",
     "short": "Hawks vs Giants"
   },
   {
@@ -894,6 +919,7 @@
     "venue": "Seattle Center",
     "highlight": "European-style Christmas village with food and handmade gifts.",
     "free": false,
+    "price": "$",
     "link": "https://www.seattlecenter.com/events/featured-events/winterfest",
     "short": "Xmas Market"
   },
@@ -950,6 +976,7 @@
     "venue": "Pioneer Square",
     "highlight": "Christmas-themed pub crawl through Pioneer Square bars.",
     "free": false,
+    "price": "$",
     "link": "https://seattlesantacon.org/",
     "short": "SantaCon",
     "topPick": true
@@ -961,6 +988,7 @@
     "venue": "Climate Pledge Arena",
     "highlight": "Sunday home game against Buffalo.",
     "free": false,
+    "price": "$$",
     "short": "Kraken game"
   },
   {
@@ -983,6 +1011,7 @@
     "venue": "Seattle Center",
     "highlight": "European-style Christmas village with food and handmade gifts.",
     "free": false,
+    "price": "$",
     "link": "https://www.seattlecenter.com/events/featured-events/winterfest",
     "short": "Xmas Market"
   }

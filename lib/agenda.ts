@@ -214,6 +214,7 @@ export function findProblems(data: unknown): string[] {
     if (typeof e.startTime !== 'string' || !TIME.test(e.startTime)) say('"startTime" must be 24-hour time like "18:00".')
     if (e.endTime !== undefined && (typeof e.endTime !== 'string' || !TIME.test(e.endTime))) say('"endTime" must be 24-hour time like "21:00".')
     if (typeof e.free !== 'boolean') say('"free" must be true or false, without quotes.')
+    if (e.free === false && !e.price && !e.sponsored) say('is paid but has no "price". Add one like "$18", or "$" to "$$$$" if you only know roughly.')
     if (e.free === true && e.price) say('is marked free but also has a "price".')
     if (e.price !== undefined && (typeof e.price !== 'string' || !PRICE.test(e.price))) say('"price" must be in quotes, like "$18", "$30+" or "≤$55". Use "$" to "$$$$" if the exact price is unknown.')
     if (e.link !== undefined && !/^https?:\/\/\S+$/.test(String(e.link))) say('"link" must start with https://. Remove the line if there is no link.')
