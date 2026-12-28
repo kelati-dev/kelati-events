@@ -68,7 +68,7 @@ Everything is in `public/events.json`. On GitHub:
 | `name`, `venue`, `highlight`, `startDate`, `startTime`, `free` | Required |
 | `endDate` | Multi-day events only |
 | `endTime` | Optional. Without it, the event stays listed until the day is over |
-| `price` | Paid events only: the lowest price, like `"$18"` or `"From $30"`. The card shows $ (up to $25), $$ (up to $60), $$$ (up to $120) or $$$$. Without it, no price label shows |
+| `price` | Paid events only, shown as written: `"$18"`, `"$30+"` (from $30) or `"≤$55"` (up to $55). If you only know roughly, use `"$"` (up to $50), `"$$"` (up to $100), `"$$$"` (up to $200) or `"$$$$"` (over $200). Without it, no price label shows |
 | `link` | Leave the line out if there isn't one |
 | `short` | Optional. A couple of words for the calendar, like "SantaCon". Without it, the full name shows |
 | `topPick` | Optional. `true` puts the event first on its day, in red |

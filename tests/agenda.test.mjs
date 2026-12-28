@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import {
-  endedSeasons, eventsFor, eventsOn, findProblems, groupEvents, hasEnded, monthDays, priceLevel, readUrl, rollSamples, seattleNow,
+  endedSeasons, eventsFor, eventsOn, findProblems, groupEvents, hasEnded, monthDays, readUrl, rollSamples, seattleNow,
   weekendLabel, weekendOf, weekendStatus, whenLabel, writeUrl,
 } from '../lib/agenda.ts'
 
@@ -117,9 +117,8 @@ test('only season-long events that are over get removed', () => {
   assert.deepEqual(endedSeasons(list, '2027-01-16').map((e) => e.name), ['over'])
 })
 
-test('prices turn into dollar signs', () => {
-  const levels = { $10: '$', $25: '$', 'From $37.42': '$$', $60: '$$', 'From $113': '$$$', $149: '$$$$', '$1,200': '$$$$' }
-  for (const [price, level] of Object.entries(levels)) assert.equal(priceLevel(price), level)
-  assert.equal(priceLevel(undefined), '')
-  assert.equal(findProblems([{ ...base, free: false, price: 'cheap' }]).length, 1)
+test('a price is an amount, or dollar signs when the amount is unknown', () => {
+  const problems = (price) => findProblems([{ ...base, free: false, price }]).length
+  for (const price of ['$10', '$39.80', '$30+', '≤$55', '$1,200', '$', '$$$$']) assert.equal(problems(price), 0, price)
+  for (const price of ['cheap', 'From $30', '18', '$$$$$', 18]) assert.equal(problems(price), 1, String(price))
 })

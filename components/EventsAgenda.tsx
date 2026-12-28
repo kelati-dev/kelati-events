@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import {
-  priceLevel, addDays, eventsFor, groupEvents, hasEnded, isMultiDay, nextWeekendWithEvents, readUrl, rollSamples,
+  addDays, eventsFor, groupEvents, hasEnded, isMultiDay, nextWeekendWithEvents, readUrl, rollSamples,
   seattleNow, shortDate, weekendLabel, weekendOf, weekendStatus, whenLabel, writeUrl,
   type EventEntry, type Group, type Now,
 } from '../lib/agenda.ts'
@@ -190,16 +190,20 @@ function Section({ group, thursday, past }: { group: Group; thursday: string; pa
   )
 }
 
+/** The price read aloud, since "≤" and "$$$" don't read well. */
+const priceWords = (price: string) => /^\$+$/.test(price)
+  ? `Price level ${price.length} of 4`
+  : `Price: ${price.replace('≤', 'up to ').replace('+', ' and up')}`
+
 function Card({ event: e, past, showDay }: { event: EventEntry; past: boolean; showDay?: boolean }) {
   // Sponsored events link to Kelati's own affiliate link, not the organizer's page.
-  const level = priceLevel(e.price)
   const linkText = e.sponsored ? 'Get tickets' : 'Organizer page'
   return (
     <article id={cardId(e)} tabIndex={-1} className={`card${past ? ' over' : ''}${e.sponsored ? ' sponsored' : ''}`}>
       <div className="labels">
         {e.sponsored && <b className="ad">Sponsored</b>}
         {!e.sponsored && e.free && <b className="free">Free</b>}
-        {!e.sponsored && !e.free && level && <b className="paid" role="img" aria-label={`Price: ${e.price}`} title={e.price}>{level}</b>}
+        {!e.sponsored && !e.free && e.price && <b className="paid" role="img" aria-label={priceWords(e.price)}>{e.price}</b>}
         {e.sample && <b className="sample">Sample</b>}
         {past && <b className="sample">Ended</b>}
       </div>
