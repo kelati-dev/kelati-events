@@ -33,7 +33,7 @@ test('weekend status', () => {
 test('multi-day events appear once, under All Weekend', () => {
   const groups = groupEvents(eventsFor(samples, '2026-12-24', false), '2026-12-24')
   assert.deepEqual(groups.map((g) => [g.title, g.events.length]),
-    [['All Weekend', 1], ['Thursday', 1], ['Friday', 1], ['Saturday', 1], ['Sunday', 1]])
+    [['Thursday', 1], ['Friday', 1], ['Saturday', 1], ['Sunday', 1], ['All Weekend', 1]])
 })
 
 test('a run of several weeks shows in each of its weekends', () => {

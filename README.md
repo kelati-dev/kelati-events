@@ -30,7 +30,7 @@ Open http://localhost:4173. The preview reads `public/events.json` directly, so 
 - Finished events move under "Already ended". Past weekends turn gray and are labeled.
 - The calendar shows Thursday to Sunday, up to 3 events a day. Clicking one jumps to its card. On phones, a List / Month switch shows one side at a time, like Kelati Eats.
 - Events longer than 4 days sit in the calendar's "All season" row.
-- An event with an `endDate` appears once per weekend, under All Weekend.
+- An event with an `endDate` appears once per weekend, under All Weekend at the bottom of the list.
 
 ## Where the events come from
 

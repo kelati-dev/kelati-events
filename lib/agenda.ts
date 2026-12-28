@@ -84,13 +84,13 @@ const byStart = (a: EventEntry, b: EventEntry) =>
 export const eventsFor = (events: EventEntry[], thursday: string, freeOnly: boolean) =>
   events.filter((e) => inWeekend(e, thursday) && (!freeOnly || e.free)).sort(byStart)
 
-/** All Weekend first, then Thursday to Sunday. Empty groups are left out. */
+/** Thursday to Sunday, then All Weekend. Empty groups are left out. */
 export function groupEvents(events: EventEntry[], thursday: string): Group[] {
   const days = ['Thursday', 'Friday', 'Saturday', 'Sunday'].map((title, i) => {
     const date = addDays(thursday, i)
     return { id: title.toLowerCase(), title, date, events: events.filter((e) => !isMultiDay(e) && e.startDate === date) }
   })
-  return [{ id: 'all-weekend', title: 'All Weekend', events: events.filter(isMultiDay) }, ...days]
+  return [...days, { id: 'all-weekend', title: 'All Weekend', events: events.filter(isMultiDay) }]
     .filter((g) => g.events.length > 0)
 }
 

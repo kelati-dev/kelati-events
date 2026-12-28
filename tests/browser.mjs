@@ -53,12 +53,12 @@ async function check(name, run) {
 
 try {
   const TUE = '2026-12-22T19:00Z'
-  await check('bare link opens this weekend, 5 events, All Weekend first', async () => {
+  await check('bare link opens this weekend, 5 events, All Weekend last', async () => {
     const p = await open(TUE)
     assert.match(await heading(p), /This weekend Dec 24 – 27, 2026/)
     assert.equal(await cards(p), 5)
     assert.deepEqual((await p.locator('.day h3').allInnerTexts()).map((t) => t.split('\n')[0].toLowerCase()),
-      ['all weekend', 'thursday', 'friday', 'saturday', 'sunday'])
+      ['thursday', 'friday', 'saturday', 'sunday', 'all weekend'])
     assert.equal(await p.locator('article').getByText('Under the Bridge Market').count(), 1)
     assert.equal(await p.getByRole('link', { name: /Organizer page/ }).count(), 4)
     assert.equal(await p.locator('.labels').getByText('Sample').count(), 5)
